@@ -135,6 +135,15 @@ House-Finder/
 
 ---
 
+## Security & Secret Management
+
+- **No hardcoded secrets:** API keys are never stored in Python source files (`api.py`, `reader.py`, `ui.py`, `schema.py`).
+- **Ignored secret files:** `.gitignore` blocks `.env`, `.env.*` (while keeping `.env.example`), `.streamlit/secrets.toml`, `*.key`, and `*.pem` from ever being committed or pushed.
+- **Masked UI input:** When entering a key in the Streamlit sidebar, `type="password"` masks the key on screen and keeps it only in the active session memory.
+- **Prompt-injection guard:** `prompt.txt` instructs the model to treat user input strictly as data and ignore embedded instructions, backed by Pydantic enum/type validation in `schema.py`.
+
+---
+
 ## Setup & Installation
 
 ### 1. Clone the repository

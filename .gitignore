@@ -1,4 +1,14 @@
+# Environment & secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+
+# Virtual environments & caches
 .venv/
+venv/
 __pycache__/
+*.pyc
 *.log
